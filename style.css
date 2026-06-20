@@ -1979,3 +1979,46 @@ html, body {
     font-size: 12px !important;
   }
 }
+
+/* PWA / Home Screen menu tap fix */
+.menu-wrapper {
+  overflow: visible !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  isolation: isolate !important;
+}
+
+.menu-btn,
+.menu-dropdown,
+.menu-dropdown button {
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.menu-dropdown {
+  position: fixed !important;
+  top: max(58px, env(safe-area-inset-top, 0px) + 58px) !important;
+  left: max(10px, env(safe-area-inset-left, 0px) + 10px) !important;
+  z-index: 999999 !important;
+  display: none;
+  max-height: calc(100dvh - 78px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.menu-dropdown.menu-open {
+  display: block !important;
+}
+
+.menu-dropdown button {
+  min-height: 44px !important;
+  font-size: 14px !important;
+}
+
+@supports not (height: 100dvh) {
+  .menu-dropdown {
+    max-height: calc(100vh - 78px) !important;
+  }
+}

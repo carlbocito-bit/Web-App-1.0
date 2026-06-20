@@ -370,9 +370,19 @@ function newGame() {
   resetGame();
 }
 
-function toggleMenu(){
- const menu = document.getElementById("menuDropdown");
- menu.style.display = menu.style.display === "block" ? "none" : "block";
+function toggleMenu(event){
+  if (event) event.stopPropagation();
+  const menu = document.getElementById("menuDropdown");
+  const isOpen = menu.classList.contains("menu-open") || menu.style.display === "block";
+  menu.classList.toggle("menu-open", !isOpen);
+  menu.style.display = isOpen ? "none" : "block";
+}
+
+function closeMenu(){
+  const menu = document.getElementById("menuDropdown");
+  if (!menu) return;
+  menu.classList.remove("menu-open");
+  menu.style.display = "none";
 }
 
 function showOnly(pageId){
@@ -381,7 +391,7 @@ function showOnly(pageId){
     if (!page) return;
     page.style.display = id === pageId ? "block" : "none";
   });
-  document.getElementById("menuDropdown").style.display="none";
+  closeMenu();
 }
 
 function showTracker(){
@@ -671,6 +681,16 @@ function advanceCampaignRoom() {
   }
   updateCampaignDisplay();
 }
+
+document.addEventListener("click", function(event) {
+  const menuWrapper = document.querySelector(".menu-wrapper");
+  if (menuWrapper && !menuWrapper.contains(event.target)) closeMenu();
+});
+
+document.addEventListener("touchstart", function(event) {
+  const menuWrapper = document.querySelector(".menu-wrapper");
+  if (menuWrapper && !menuWrapper.contains(event.target)) closeMenu();
+}, { passive: true });
 
 window.onload = function() {
   document.getElementById("championSelect").value = activeProfile;
